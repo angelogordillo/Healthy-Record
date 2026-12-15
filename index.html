@@ -501,7 +501,7 @@ function render(){
   const first=addDays(wk,-21);
   el.innerHTML=`<div class="top">
       <div><div class="lbl">${logo}${n===HAB.length?'Día completo':'Hábitos hoy'}</div><div class="big" aria-live="polite">${n} de ${HAB.length}</div></div>
-      <div class="week" role="img" aria-label="Esta semana: ${dias(full).replace('día','día completo').replace('días','días completos')}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
+      <div class="week" role="img" aria-label="Esta semana: ${full===1?'1 día completo':full+' días completos'}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
     </div>
     <div class="rows">${rows}</div>
     <div class="hist"><h3>Últimas 4 semanas</h3>
