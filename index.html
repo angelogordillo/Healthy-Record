@@ -133,6 +133,49 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 @media(max-width:860px){.phs{grid-template-columns:minmax(0,1fr)}}
 
+/* my day: the web copy of the Healthy Record widget */
+.miDia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.miDia .wrap{grid-template-columns:minmax(0,1fr)}}
+.hrw{--g:light-dark(#145564,#0e3c47);--w:light-dark(#1e6b7b,#17505c);--a:#f5b041;--t:rgba(255,255,255,.77);--m:rgba(255,255,255,.62);
+  background:var(--g);color:#fff;border-radius:32px;padding:24px;font-family:Outfit,Inter,sans-serif;max-width:440px;width:100%;justify-self:center}
+.hrw button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.hrw button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.hrw .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.hrw .lbl{display:flex;align-items:center;gap:6px;color:var(--t);font-size:15px}
+.hrw .lbl svg{width:20px;height:20px}
+.hrw .big{font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap}
+.hrw .week{display:grid;grid-template-columns:repeat(7,22px);gap:6px;text-align:center;font-size:13px;color:var(--m)}
+.hrw .sq{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.16);position:relative}
+.hrw .sq i{position:absolute;inset:0;border-radius:inherit;background:var(--a)}
+.hrw .sq.today{box-shadow:0 0 0 2px #fff}
+.hrw .week b{color:#fff;font-weight:600}
+.hrw .rows{margin-top:18px;display:grid;gap:14px}
+.hrw .hab{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.hrw .tick{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);display:grid;place-items:center}
+.hrw .done .tick{background:var(--a);box-shadow:none}
+.hrw .tick svg{width:14px;height:14px;display:none}
+.hrw .done .tick svg{display:block}
+.hrw .name{font-weight:600;font-size:16px;line-height:1.25}
+.hrw .val{color:var(--t);font-size:15px;line-height:1.3}
+.hrw .done .name,.hrw .done .val{color:var(--m)}
+.hrw .sub{grid-column:2/4;color:var(--t);font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hrw .kinds{grid-column:2/4;color:var(--t);font-size:15px;margin-top:-2px}
+.hrw .stp{display:flex;gap:8px}
+.hrw .stp button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1}
+.hrw .stp .less{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.hrw .stp .more{background:var(--a);color:var(--g);font-weight:700}
+.hrw .stp button:disabled{opacity:.35;cursor:default}
+.hrw .hist{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:start}
+.hrw .hist h3{grid-column:1/3;font-size:18px;margin:0}
+.hrw .month{display:grid;grid-template-columns:repeat(7,20px);gap:6px}
+.hrw .month .sq{width:20px;height:20px}
+.hrw .stat span{display:block;color:var(--t);font-size:15px}
+.hrw .stat b{font-size:22px}
+.hrw .stat+.stat{margin-top:10px}
+.miDia .note{max-width:52ch}
+
+@media(max-width:420px){.hrw{padding:20px}.hrw .big{font-size:36px}.hrw .week{grid-template-columns:repeat(7,16px);gap:5px}.hrw .week .sq{width:16px;height:16px;border-radius:4px}}
+
 /* contact */
 .contact{background:var(--sky)}
 .contact .wrap>div{max-width:760px}
@@ -156,6 +199,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:13px}
     </a>
     <nav class="links" aria-label="Secciones">
       <a class="hide" href="#pilares">Pilares</a>
+      <a class="hide" href="#mi-dia">Tu día</a>
       <a class="hide" href="#programa">Programa</a>
       <a class="hide" href="#rrhh">Para RR. HH.</a>
       <a class="btn main" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ELItIOVRklGvcZq59IvCCabyHkrFFV9Otcx4zGml9vlX3ybFqm4Kx2cMoVlI8NfwkVkAjFbO5" target="_blank" rel="noopener">Agendar diagnóstico</a>
@@ -285,6 +329,17 @@ footer small{display:block;width:100%;opacity:.75;font-size:13px}
   </div>
 </section>
 
+<section class="band miDia" id="mi-dia">
+  <div class="wrap">
+    <div>
+      <h2>Tu día, en un vistazo</h2>
+      <p class="lead">Así registra cada colaborador sus hábitos: <strong>unos toques al día</strong> para ver cuánto durmió, cuántas pausas activas hizo, cuánta comida sana comió y cuánta agua tomó.</p>
+      <p>Pruébalo aquí mismo. Cada día empieza de nuevo a la medianoche y tu semana se va llenando conforme cumples tus 4 hábitos.</p>
+      <p class="note">Tus registros se guardan solo en este navegador. No se envían a Healthy Record ni a nadie más.</p>
+    </div>
+    <div class="hrw" id="hrw" aria-label="Registro de hábitos de hoy"></div>
+  </div>
+</section>
 
 <section class="band program" id="programa">
   <div class="wrap">
@@ -392,6 +447,80 @@ document.getElementById('steps').innerHTML=steps.map(([w,t,d],i)=>`<div class="s
 const bars=[['Participación',78],['Meta de pasos',61],['Sueño de 7 h o más',54],['Meta de agua',69],['Chequeo al día',42]];
 document.getElementById('bars').innerHTML=bars.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><div class="track" role="img" aria-label="${esc(l)}: ${v} por ciento"><i style="width:${v}%"></i></div></div>`).join('');
 
+}
+</script>
+
+<script>
+// Tu día: the same habits as the Healthy Record widget for iPhone, kept in this browser only
+{
+const KEY='hr-dia-v1';
+const HAB=[
+ {id:'h',name:'Sueño',goal:8,start:5,max:12,val:v=>v+' de 8 horas',more:'Sumar una hora',less:'Quitar una hora'},
+ {id:'p',name:'Pausas activas',goal:5,start:0,max:99,val:v=>v+' de 5',kinds:'Caminata, escaleras o pesas',more:'Sumar una pausa',less:'Quitar una pausa'},
+ {id:'f',name:'Comida sana',goal:5,start:0,max:99,val:v=>v+' de 5',kinds:'Frutas, verduras o snacks',more:'Sumar una porción',less:'Quitar una porción'},
+ {id:'w',name:'Agua',goal:8,start:0,max:99,val:v=>v+' de 8 vasos',more:'Sumar un vaso',less:'Quitar un vaso'}
+];
+const Q_START=7;
+let log={};
+try{log=JSON.parse(localStorage.getItem(KEY)||'{}').log||{}}catch(e){log={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({log}))}catch(e){}};
+const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const entry=k=>log[k]||{};
+const valOf=(e,h)=>e[h.id]??h.start;
+const doneOf=e=>HAB.filter(h=>valOf(e,h)>=h.goal).length;
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+const check='<svg viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="#134e5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5b041"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#134e5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sq=(d,t)=>{const k=keyOf(d),share=d>t?0:doneOf(entry(k))/HAB.length;return `<div class="sq${+d===+t?' today':''}"><i style="opacity:${share}"></i></div>`};
+const complete=k=>doneOf(entry(k))===HAB.length;
+function streaks(t){
+  let n=0,d=complete(keyOf(t))?t:addDays(t,-1);
+  while(complete(keyOf(d))&&n<3660){n++;d=addDays(d,-1)}
+  const keys=Object.keys(log).sort();let best=0,run=0;
+  if(keys.length){for(let d=new Date(keys[0]+'T00:00');d<=t;d=addDays(d,1)){run=complete(keyOf(d))?run+1:0;best=Math.max(best,run)}}
+  return [n,best];
+}
+const dias=n=>n+(n===1?' día':' días');
+const el=document.getElementById('hrw');
+function render(){
+  const t=today(),k=keyOf(t),e=entry(k),n=doneOf(e),wk=monday(t),q=e.sq??Q_START;
+  const letters=['L','M','M','J','V','S','D'];
+  const full=Array.from({length:7},(_,i)=>addDays(wk,i)).filter(d=>d<=t&&complete(keyOf(d))).length;
+  const [now,best]=streaks(t);
+  const rows=HAB.map(h=>{
+    const v=valOf(e,h),done=v>=h.goal;
+    return `<div class="hab${done?' done':''}">
+      <span class="tick" role="img" aria-label="${done?'Hecho':'Pendiente'}">${check}</span>
+      <div><div class="name">${h.name}</div><div class="val">${h.val(v)}</div></div>
+      <div class="stp"><button class="less" data-id="${h.id}" data-d="-1" aria-label="${h.less}" ${v<=0?'disabled':''}>−</button><button class="more" data-id="${h.id}" data-d="1" aria-label="${h.more}" ${v>=h.max?'disabled':''}>+</button></div>
+      ${h.id==='h'?`<div class="sub"><span>Calidad ${q} de 10</span><span class="stp"><button class="less" data-id="sq" data-d="-1" aria-label="Bajar calidad" ${q<=1?'disabled':''}>−</button><button class="more" data-id="sq" data-d="1" aria-label="Subir calidad" ${q>=10?'disabled':''}>+</button></span></div>`:''}
+      ${h.kinds?`<div class="kinds">${h.kinds}</div>`:''}
+    </div>`}).join('');
+  const first=addDays(wk,-21);
+  el.innerHTML=`<div class="top">
+      <div><div class="lbl">${logo}${n===HAB.length?'Día completo':'Hábitos hoy'}</div><div class="big" aria-live="polite">${n} de ${HAB.length}</div></div>
+      <div class="week" role="img" aria-label="Esta semana: ${dias(full).replace('día','día completo').replace('días','días completos')}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
+    </div>
+    <div class="rows">${rows}</div>
+    <div class="hist"><h3>Últimas 4 semanas</h3>
+      <div class="month" role="img" aria-label="Últimas 4 semanas">${Array.from({length:28},(_,i)=>sq(addDays(first,i),t)).join('')}</div>
+      <div><div class="stat"><span>Racha</span><b>${dias(now)}</b></div><div class="stat"><span>Récord</span><b>${dias(best)}</b></div></div>
+    </div>`;
+}
+el.addEventListener('click',ev=>{
+  const b=ev.target.closest('button[data-id]');if(!b)return;
+  const k=keyOf(today()),e={...entry(k)},id=b.dataset.id,d=+b.dataset.d;
+  if(id==='sq'){e.sq=Math.max(1,Math.min(10,(e.sq??Q_START)+d))}
+  else{const h=HAB.find(x=>x.id===id);e[id]=Math.max(0,Math.min(h.max,valOf(e,h)+d))}
+  log[k]=e;save();render();
+  const again=el.querySelector(`button[data-id="${id}"][data-d="${d}"]`);if(again&&!again.disabled)again.focus();
+});
+render();
+// A new day at midnight, also with the page left open
+setInterval(()=>{if(el.dataset.day!==keyOf(today())){el.dataset.day=keyOf(today());render()}},60000);
+el.dataset.day=keyOf(today());
 }
 </script>
 </body>
