@@ -133,28 +133,29 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 @media(max-width:860px){.phs{grid-template-columns:minmax(0,1fr)}}
 
-/* my day: the web copy of the Healthy Record widget */
+/* my day: the web copy of the Healthy Record widget, with its semáforo, trends and deep blue ground */
 .miDia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,4vw,64px);align-items:center}
 @media(max-width:860px){.miDia .wrap{grid-template-columns:minmax(0,1fr)}}
-.hrw{--g:light-dark(#145564,#0e3c47);--w:light-dark(#1e6b7b,#17505c);--a:#f5b041;--t:rgba(255,255,255,.77);--m:rgba(255,255,255,.62);
+.hrw{--g:light-dark(#123A8C,#0B2563);--w:light-dark(#1E4BA8,#143378);--a:#fff;--t:rgba(255,255,255,.85);--m:rgba(255,255,255,.7);--sg:#7FE3A6;--sy:#FFE27A;--sr:#FF4D4D;--si:#0A1A3A;
   background:var(--g);color:#fff;border-radius:32px;padding:24px;font-family:Outfit,Inter,sans-serif;max-width:440px;width:100%;justify-self:center}
 .hrw button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-.hrw button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.hrw button:focus-visible{outline:3px solid var(--sy);outline-offset:2px}
 .hrw .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .hrw .lbl{display:flex;align-items:center;gap:6px;color:var(--t);font-size:15px}
 .hrw .lbl svg{width:20px;height:20px}
 .hrw .big{font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap}
+.hrw .side{display:grid;gap:8px;justify-items:stretch}
 .hrw .week{display:grid;grid-template-columns:repeat(7,22px);gap:6px;text-align:center;font-size:13px;color:var(--m)}
-.hrw .sq{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.16);position:relative}
-.hrw .sq i{position:absolute;inset:0;border-radius:inherit;background:var(--a)}
+.hrw .sq{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.16)}
+.hrw .sq.g{background:var(--sg)}.hrw .sq.y{background:var(--sy)}.hrw .sq.r{background:var(--sr)}
 .hrw .sq.today{box-shadow:0 0 0 2px #fff}
 .hrw .week b{color:#fff;font-weight:600}
+.hrw .view{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);font-size:14px;font-weight:600}
+.hrw .view svg{width:16px;height:16px}
 .hrw .rows{margin-top:18px;display:grid;gap:14px}
 .hrw .hab{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
-.hrw .tick{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--t);display:grid;place-items:center}
-.hrw .done .tick{background:var(--a);box-shadow:none}
-.hrw .tick svg{width:14px;height:14px;display:none}
-.hrw .done .tick svg{display:block}
+.hrw .sem{width:24px;height:24px;display:block}
+.hrw .sem .cut{stroke:var(--g)}.hrw .sem .dot{fill:var(--g)}
 .hrw .name{font-weight:600;font-size:16px;line-height:1.25}
 .hrw .val{color:var(--t);font-size:15px;line-height:1.3}
 .hrw .done .name,.hrw .done .val{color:var(--m)}
@@ -165,6 +166,11 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .hrw .stp .less{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
 .hrw .stp .more{background:var(--a);color:var(--g);font-weight:700}
 .hrw .stp button:disabled{opacity:.35;cursor:default}
+.hrw .trow{display:grid;grid-template-columns:24px minmax(0,1fr) 112px;gap:12px;align-items:center;min-height:48px}
+.hrw .bars{position:relative;height:36px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:100%;gap:4px;align-items:end}
+.hrw .bars i{display:block;border-radius:2px 2px 0 0;min-height:0}
+.hrw .goal{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.7);pointer-events:none}
+.hrw .meta{color:var(--t);font-size:14px;text-align:right}
 .hrw .hist{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:start}
 .hrw .hist h3{grid-column:1/3;font-size:18px;margin:0}
 .hrw .month{display:grid;grid-template-columns:repeat(7,20px);gap:6px}
@@ -172,9 +178,16 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .hrw .stat span{display:block;color:var(--t);font-size:15px}
 .hrw .stat b{font-size:22px}
 .hrw .stat+.stat{margin-top:10px}
+.hrw .wks{grid-column:1/3;position:relative;height:120px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;margin-top:4px}
+.hrw .wks .col{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.hrw .wks .col div{display:flex;align-items:end;justify-content:center}
+.hrw .wks i{display:block;width:60%;border-radius:4px 4px 0 0}
+.hrw .wks span{font-size:13px;color:var(--t)}
+.hrw .wks .goal{bottom:auto}
+.hrw .foot{margin-top:18px;font-size:13px;font-weight:600;color:var(--m)}
 .miDia .note{max-width:52ch}
 
-@media(max-width:420px){.hrw{padding:20px}.hrw .big{font-size:36px}.hrw .week{grid-template-columns:repeat(7,16px);gap:5px}.hrw .week .sq{width:16px;height:16px;border-radius:4px}}
+@media(max-width:420px){.hrw{padding:20px}.hrw .big{font-size:36px}.hrw .week{grid-template-columns:repeat(7,16px);gap:5px}.hrw .week .sq{width:16px;height:16px;border-radius:4px}.hrw .trow{grid-template-columns:24px minmax(0,1fr) 92px}}
 
 /* contact */
 .contact{background:var(--sky)}
@@ -334,7 +347,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:13px}
     <div>
       <h2>Tu día, en un vistazo</h2>
       <p class="lead">Así registra cada colaborador sus hábitos: <strong>unos toques al día</strong> para ver cuánto durmió, cuántas pausas activas hizo, cuánta comida sana comió y cuánta agua tomó.</p>
-      <p>Pruébalo aquí mismo. Cada día empieza de nuevo a la medianoche y tu semana se va llenando conforme cumples tus 4 hábitos.</p>
+      <p>Pruébalo aquí mismo. Cada hábito se pinta en verde, amarillo o rojo según tu meta, cada día empieza de nuevo a la medianoche y en Tendencias ves cómo vas en los últimos 7 días.</p>
       <p class="note">Tus registros se guardan solo en este navegador. No se envían a Healthy Record ni a nadie más.</p>
     </div>
     <div class="hrw" id="hrw" aria-label="Registro de hábitos de hoy"></div>
@@ -451,65 +464,108 @@ document.getElementById('bars').innerHTML=bars.map(([l,v])=>`<div class="row"><s
 </script>
 
 <script>
-// Tu día: the same habits as the Healthy Record widget for iPhone, kept in this browser only
+// Tu día: the same habits as the Healthy Record widget for iPhone, kept in this browser only.
+// Semáforo per habit (green at goal, yellow from "warn", red below), a trends view of the last 7 days, deep blue ground.
 {
 const KEY='hr-dia-v1';
 const HAB=[
- {id:'h',name:'Sueño',goal:8,start:5,max:12,val:v=>v+' de 8 horas',more:'Sumar una hora',less:'Quitar una hora'},
- {id:'p',name:'Pausas activas',goal:5,start:0,max:99,val:v=>v+' de 5',kinds:'Caminata, escaleras o pesas',more:'Sumar una pausa',less:'Quitar una pausa'},
- {id:'f',name:'Comida sana',goal:5,start:0,max:99,val:v=>v+' de 5',kinds:'Frutas, verduras o snacks',more:'Sumar una porción',less:'Quitar una porción'},
- {id:'w',name:'Agua',goal:8,start:0,max:99,val:v=>v+' de 8 vasos',more:'Sumar un vaso',less:'Quitar un vaso'}
+ {id:'h',name:'Sueño',goal:8,warn:6,start:5,max:12,unit:' h',val:v=>v+' de 8 horas',more:'Sumar una hora',less:'Quitar una hora'},
+ {id:'p',name:'Pausas activas',goal:5,warn:3,start:0,max:99,unit:'',val:v=>v+' de 5',kinds:'Caminata, escaleras o pesas',more:'Sumar una pausa',less:'Quitar una pausa'},
+ {id:'f',name:'Comida sana',goal:5,warn:3,start:0,max:99,unit:'',val:v=>v+' de 5',kinds:'Frutas, verduras o snacks',more:'Sumar una porción',less:'Quitar una porción'},
+ {id:'w',name:'Agua',goal:8,warn:4,start:0,max:99,unit:'',val:v=>v+' de 8 vasos',more:'Sumar un vaso',less:'Quitar un vaso'}
 ];
-const Q_START=7;
-let log={};
-try{log=JSON.parse(localStorage.getItem(KEY)||'{}').log||{}}catch(e){log={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({log}))}catch(e){}};
+const Q_START=7,TREND_DAYS=7;
+const SEM={g:'#7FE3A6',y:'#FFE27A',r:'#FF4D4D'},WORD={g:'en verde',y:'en amarillo',r:'en rojo'};
+let log={},view='today';
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');log=s.log||{};view=s.view==='trend'?'trend':'today'}catch(e){log={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({log,view}))}catch(e){}};
 const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const entry=k=>log[k]||{};
 const valOf=(e,h)=>e[h.id]??h.start;
 const doneOf=e=>HAB.filter(h=>valOf(e,h)>=h.goal).length;
+const levelOf=(h,v)=>v>=h.goal?'g':v>=h.warn?'y':'r';
+const levelOfRatio=(r,warn=.6)=>r>=.9?'g':r>=warn?'y':'r';
+const dayRatio=e=>HAB.reduce((s,h)=>s+Math.min(1,valOf(e,h)/h.goal),0)/HAB.length;
+const pct=r=>Math.round(r*100)+' %';
 const monday=d=>addDays(d,-((d.getDay()+6)%7));
-const check='<svg viewBox="0 0 14 14"><path d="M3 7.5l2.6 2.6L11 4.5" fill="none" stroke="#134e5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5b041"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#134e5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-const sq=(d,t)=>{const k=keyOf(d),share=d>t?0:doneOf(entry(k))/HAB.length;return `<div class="sq${+d===+t?' today':''}"><i style="opacity:${share}"></i></div>`};
+const firstDay=t=>{const keys=Object.keys(log).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();const f=keys.length?new Date(keys[0]+'T00:00'):t;return f<t?f:t};
+// The semáforo marks: green a check, yellow a half circle, red an exclamation mark
+const semIcon=(lv,label)=>{const c=SEM[lv],a=label?` role="img" aria-label="${label}"`:' aria-hidden="true"';
+  if(lv==='g')return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(lv==='y')return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="10" fill="none" stroke="${c}" stroke-width="2"/><path d="M12 2a10 10 0 0 0 0 20z" fill="${c}"/></svg>`;
+  return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M12 6.5v7" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.6" fill="#123A8C" class="dot"/></svg>`};
+const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#123A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const icChart='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 2v12h12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const icCal='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3M5.6 10.3l1.6 1.6 3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// A day's square in the semáforo color of its share of the 4 goals; empty before the first record and after today
+const sq=(d,t,start)=>{const lv=d>t||d<start?'':levelOfRatio(dayRatio(entry(keyOf(d))));return `<div class="sq${lv?' '+lv:''}${+d===+t?' today':''}"></div>`};
 const complete=k=>doneOf(entry(k))===HAB.length;
 function streaks(t){
   let n=0,d=complete(keyOf(t))?t:addDays(t,-1);
   while(complete(keyOf(d))&&n<3660){n++;d=addDays(d,-1)}
-  const keys=Object.keys(log).sort();let best=0,run=0;
-  if(keys.length){for(let d=new Date(keys[0]+'T00:00');d<=t;d=addDays(d,1)){run=complete(keyOf(d))?run+1:0;best=Math.max(best,run)}}
+  let best=0,run=0;
+  for(let d=firstDay(t);d<=t;d=addDays(d,1)){run=complete(keyOf(d))?run+1:0;best=Math.max(best,run)}
   return [n,best];
 }
+// Trends: what each habit adds up to over the last 7 days, counted from the first day with a record
+function trendOf(h,t,start){
+  const days=Array.from({length:TREND_DAYS},(_,i)=>addDays(t,i-TREND_DAYS+1)),on=days.filter(d=>d>=start);
+  const total=on.reduce((s,d)=>s+valOf(entry(keyOf(d)),h),0),goal=h.goal*on.length,ratio=total/goal;
+  return {days,total,goal,ratio,lv:levelOfRatio(ratio,h.warn/h.goal)};
+}
+const overallOf=(t,start)=>HAB.reduce((s,h)=>s+Math.min(1,trendOf(h,t,start).ratio),0)/HAB.length;
 const dias=n=>n+(n===1?' día':' días');
 const el=document.getElementById('hrw');
 function render(){
-  const t=today(),k=keyOf(t),e=entry(k),n=doneOf(e),wk=monday(t),q=e.sq??Q_START;
+  const t=today(),k=keyOf(t),e=entry(k),n=doneOf(e),wk=monday(t),q=e.sq??Q_START,start=firstDay(t),trend=view==='trend';
   const letters=['L','M','M','J','V','S','D'];
   const full=Array.from({length:7},(_,i)=>addDays(wk,i)).filter(d=>d<=t&&complete(keyOf(d))).length;
-  const [now,best]=streaks(t);
-  const rows=HAB.map(h=>{
-    const v=valOf(e,h),done=v>=h.goal;
-    return `<div class="hab${done?' done':''}">
-      <span class="tick" role="img" aria-label="${done?'Hecho':'Pendiente'}">${check}</span>
+  const head=trend?`<div class="lbl">${logo}Últimos 7 días</div><div class="big" aria-live="polite">${pct(overallOf(t,start))}</div>`
+    :`<div class="lbl">${logo}${n===HAB.length?'Día completo':'Hábitos hoy'}</div><div class="big" aria-live="polite">${n} de ${HAB.length}</div>`;
+  const rows=trend?HAB.map(h=>{
+    const tr=trendOf(h,t,start),vals=tr.days.map(d=>d>=start&&d<=t?valOf(entry(keyOf(d)),h):0),top=Math.max(h.goal,...vals);
+    const chart=vals.every(v=>v===0)?`<div class="meta">Meta ${h.goal}${h.unit}/día</div>`
+      :`<div class="bars" role="img" aria-label="${h.name}, últimos 7 días: ${vals.join(', ')}">${vals.map(v=>`<i style="height:${v/top*100}%;background:${SEM[levelOf(h,v)]}"></i>`).join('')}<span class="goal" style="bottom:${h.goal/top*100}%"></span></div>`;
+    return `<div class="trow">${semIcon(tr.lv,h.name+', 7 días '+WORD[tr.lv])}
+      <div><div class="name">${h.name}</div><div class="val">${pct(tr.ratio)} · ${tr.total} de ${tr.goal}${h.unit}</div></div>${chart}</div>`}).join('')
+   :HAB.map(h=>{
+    const v=valOf(e,h),lv=levelOf(h,v);
+    return `<div class="hab${lv==='g'?' done':''}">
+      ${semIcon(lv,h.name+', '+WORD[lv])}
       <div><div class="name">${h.name}</div><div class="val">${h.val(v)}</div></div>
       <div class="stp"><button class="less" data-id="${h.id}" data-d="-1" aria-label="${h.less}" ${v<=0?'disabled':''}>−</button><button class="more" data-id="${h.id}" data-d="1" aria-label="${h.more}" ${v>=h.max?'disabled':''}>+</button></div>
       ${h.id==='h'?`<div class="sub"><span>Calidad ${q} de 10</span><span class="stp"><button class="less" data-id="sq" data-d="-1" aria-label="Bajar calidad" ${q<=1?'disabled':''}>−</button><button class="more" data-id="sq" data-d="1" aria-label="Subir calidad" ${q>=10?'disabled':''}>+</button></span></div>`:''}
       ${h.kinds?`<div class="kinds">${h.kinds}</div>`:''}
     </div>`}).join('');
   const first=addDays(wk,-21);
-  el.innerHTML=`<div class="top">
-      <div><div class="lbl">${logo}${n===HAB.length?'Día completo':'Hábitos hoy'}</div><div class="big" aria-live="polite">${n} de ${HAB.length}</div></div>
-      <div class="week" role="img" aria-label="Esta semana: ${full===1?'1 día completo':full+' días completos'}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
-    </div>
-    <div class="rows">${rows}</div>
-    <div class="hist"><h3>Últimas 4 semanas</h3>
-      <div class="month" role="img" aria-label="Últimas 4 semanas">${Array.from({length:28},(_,i)=>sq(addDays(first,i),t)).join('')}</div>
+  let below;
+  if(trend){
+    const weeks=[21,14,7,0].map(x=>addDays(wk,-x));
+    const cols=weeks.map(w=>{const on=Array.from({length:7},(_,i)=>addDays(w,i)).filter(d=>d>=start&&d<=t);
+      const r=on.length?on.reduce((s,d)=>s+dayRatio(entry(keyOf(d))),0)/on.length:0,y=Math.round(r*100);
+      const label=w.toLocaleDateString('es-MX',{day:'numeric',month:'short'});
+      return `<div class="col"><div><i style="height:${y}%;background:${on.length?SEM[levelOfRatio(r)]:'rgba(255,255,255,.16)'}" title="${y} %"></i></div><span>${label}</span></div>`}).join('');
+    below=`<div class="hist"><h3>Cumplimiento por semana</h3><div class="wks" role="img" aria-label="Cumplimiento de las últimas 4 semanas">${cols}<span class="goal" style="top:calc((100% - 26px) * .1)"></span></div></div>`;
+  }else{
+    const [now,best]=streaks(t);
+    below=`<div class="hist"><h3>Últimas 4 semanas</h3>
+      <div class="month" role="img" aria-label="Últimas 4 semanas">${Array.from({length:28},(_,i)=>sq(addDays(first,i),t,start)).join('')}</div>
       <div><div class="stat"><span>Racha</span><b>${dias(now)}</b></div><div class="stat"><span>Récord</span><b>${dias(best)}</b></div></div>
     </div>`;
+  }
+  el.innerHTML=`<div class="top">
+      <div>${head}</div>
+      <div class="side"><div class="week" role="img" aria-label="Esta semana: ${full===1?'1 día completo':full+' días completos'}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t,start)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
+      <button class="view" data-act="view" aria-label="${trend?'Ver hoy':'Ver tendencias'}">${trend?icCal+'Hoy':icChart+'Tendencias'}</button></div>
+    </div>
+    <div class="rows">${rows}</div>
+    ${below}
+    <div class="foot">Healthy Record</div>`;
 }
 el.addEventListener('click',ev=>{
+  if(ev.target.closest('button[data-act="view"]')){view=view==='trend'?'today':'trend';save();render();el.querySelector('button[data-act="view"]').focus();return}
   const b=ev.target.closest('button[data-id]');if(!b)return;
   const k=keyOf(today()),e={...entry(k)},id=b.dataset.id,d=+b.dataset.d;
   if(id==='sq'){e.sq=Math.max(1,Math.min(10,(e.sq??Q_START)+d))}
