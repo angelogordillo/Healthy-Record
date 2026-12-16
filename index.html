@@ -133,13 +133,13 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
 @media(max-width:860px){.phs{grid-template-columns:minmax(0,1fr)}}
 
-/* my day: the web copy of the Healthy Record widget, with its semáforo, trends and deep blue ground */
+/* my day: the web copy of the Healthy Record widget, with its semáforo and trends, in the site's teal and amber */
 .miDia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,4vw,64px);align-items:center}
 @media(max-width:860px){.miDia .wrap{grid-template-columns:minmax(0,1fr)}}
-.hrw{--g:light-dark(#123A8C,#0B2563);--w:light-dark(#1E4BA8,#143378);--a:#fff;--t:rgba(255,255,255,.85);--m:rgba(255,255,255,.7);--sg:#7FE3A6;--sy:#FFE27A;--sr:#FF4D4D;--si:#0A1A3A;
-  background:var(--g);color:#fff;border-radius:32px;padding:24px;font-family:Outfit,Inter,sans-serif;max-width:440px;width:100%;justify-self:center}
+.hrw{--g:var(--deep);--w:light-dark(#1e6b7b,#17505c);--a:var(--coral);--ai:#2b1c02;--t:rgba(255,255,255,.85);--m:rgba(255,255,255,.7);--sg:#7FE3A6;--sy:#FFE27A;--sr:#FF4D4D;--si:#0A1A3A;
+  background:var(--g);color:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px -24px rgba(19,78,94,.55);font-family:Outfit,Inter,sans-serif;max-width:440px;width:100%;justify-self:center}
 .hrw button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
-.hrw button:focus-visible{outline:3px solid var(--sy);outline-offset:2px}
+.hrw button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
 .hrw .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
 .hrw .lbl{display:flex;align-items:center;gap:6px;color:var(--t);font-size:15px}
 .hrw .lbl svg{width:20px;height:20px}
@@ -150,7 +150,10 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .hrw .sq.g{background:var(--sg)}.hrw .sq.y{background:var(--sy)}.hrw .sq.r{background:var(--sr)}
 .hrw .sq.today{box-shadow:0 0 0 2px #fff}
 .hrw .week b{color:#fff;font-weight:600}
-.hrw .view{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);font-size:14px;font-weight:600}
+.hrw .view{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:999px;box-shadow:inset 0 0 0 2px currentColor;font-size:14px;font-weight:600}
+.hrw .demo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--w);font-size:14px;color:var(--t)}
+.hrw .demo b{color:var(--a);font-weight:600}
+.hrw .demo button{background:var(--a);color:var(--ai);font-weight:600;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
 .hrw .view svg{width:16px;height:16px}
 .hrw .rows{margin-top:18px;display:grid;gap:14px}
 .hrw .hab{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
@@ -164,14 +167,14 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .hrw .stp{display:flex;gap:8px}
 .hrw .stp button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1}
 .hrw .stp .less{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
-.hrw .stp .more{background:var(--a);color:var(--g);font-weight:700}
+.hrw .stp .more{background:var(--a);color:var(--ai);font-weight:700}
 .hrw .stp button:disabled{opacity:.35;cursor:default}
 .hrw .trow{display:grid;grid-template-columns:24px minmax(0,1fr) 112px;gap:12px;align-items:center;min-height:48px}
 .hrw .bars{position:relative;height:36px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:100%;gap:4px;align-items:end}
 .hrw .bars i{display:block;border-radius:2px 2px 0 0;min-height:0}
 .hrw .goal{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.7);pointer-events:none}
 .hrw .meta{color:var(--t);font-size:14px;text-align:right}
-.hrw .hist{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:start}
+.hrw .hist{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:start}
 .hrw .hist h3{grid-column:1/3;font-size:18px;margin:0}
 .hrw .month{display:grid;grid-template-columns:repeat(7,20px);gap:6px}
 .hrw .month .sq{width:20px;height:20px}
@@ -187,7 +190,7 @@ nav.links .btn{min-height:42px;padding:0 18px}
 .hrw .foot{margin-top:18px;font-size:13px;font-weight:600;color:var(--m)}
 .miDia .note{max-width:52ch}
 
-@media(max-width:420px){.hrw{padding:20px}.hrw .big{font-size:36px}.hrw .week{grid-template-columns:repeat(7,16px);gap:5px}.hrw .week .sq{width:16px;height:16px;border-radius:4px}.hrw .trow{grid-template-columns:24px minmax(0,1fr) 92px}}
+@media(max-width:420px){.hrw{padding:20px}.hrw .demo{border-radius:16px;flex-wrap:wrap}.hrw .big{font-size:36px}.hrw .week{grid-template-columns:repeat(7,16px);gap:5px}.hrw .week .sq{width:16px;height:16px;border-radius:4px}.hrw .trow{grid-template-columns:24px minmax(0,1fr) 92px}}
 
 /* contact */
 .contact{background:var(--sky)}
@@ -347,7 +350,7 @@ footer small{display:block;width:100%;opacity:.75;font-size:13px}
     <div>
       <h2>Tu día, en un vistazo</h2>
       <p class="lead">Así registra cada colaborador sus hábitos: <strong>unos toques al día</strong> para ver cuánto durmió, cuántas pausas activas hizo, cuánta comida sana comió y cuánta agua tomó.</p>
-      <p>Pruébalo aquí mismo. Cada hábito se pinta en verde, amarillo o rojo según tu meta, cada día empieza de nuevo a la medianoche y en Tendencias ves cómo vas en los últimos 7 días.</p>
+      <p>Pruébalo aquí mismo. Te mostramos cuatro semanas de ejemplo: cada hábito se pinta en verde, amarillo o rojo según su meta, y en Tendencias ves cómo van los últimos 7 días. En cuanto registras tu primer hábito, empieza tu propio registro.</p>
       <p class="note">Tus registros se guardan solo en este navegador. No se envían a Healthy Record ni a nadie más.</p>
     </div>
     <div class="hrw" id="hrw" aria-label="Registro de hábitos de hoy"></div>
@@ -465,7 +468,8 @@ document.getElementById('bars').innerHTML=bars.map(([l,v])=>`<div class="row"><s
 
 <script>
 // Tu día: the same habits as the Healthy Record widget for iPhone, kept in this browser only.
-// Semáforo per habit (green at goal, yellow from "warn", red below), a trends view of the last 7 days, deep blue ground.
+// Semáforo per habit (green at goal, yellow from "warn", red below) and a trends view of the last 7 days.
+// A visitor with no records of their own sees 4 weeks of simulated sample data, never saved, until they start.
 {
 const KEY='hr-dia-v1';
 const HAB=[
@@ -476,13 +480,30 @@ const HAB=[
 ];
 const Q_START=7,TREND_DAYS=7;
 const SEM={g:'#7FE3A6',y:'#FFE27A',r:'#FF4D4D'},WORD={g:'en verde',y:'en amarillo',r:'en rojo'};
-let log={},view='today';
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');log=s.log||{};view=s.view==='trend'?'trend':'today'}catch(e){log={}}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({log,view}))}catch(e){}};
+let log={},view='today',started=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');log=s.log||{};view=s.view==='trend'?'trend':'today';started=!!s.started}catch(e){log={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({log,view,started}))}catch(e){}};
 const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
-const entry=k=>log[k]||{};
+const demo=()=>!started&&!Object.keys(log).length;
+// Sample data: the 27 days before today and part of today, improving over the weeks. Same numbers on every visit
+const rand=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+let sampleOf={};
+const BIAS={h:0,p:-.08,f:.12,w:0};   // a little variety between habits
+function sample(t){
+  const k=keyOf(t);if(sampleOf.k===k)return sampleOf.log;
+  const out={};
+  for(let i=27;i>=1;i--){
+    const r=rand(i*7919),grow=(27-i)/26,full=i<=2||(i>=9&&i<=11),e={};
+    for(const h of HAB){const x=full?1:Math.max(.2,Math.min(1.15,.45+.35*grow+BIAS[h.id]+(r()-.5)*.6));e[h.id]=full?h.goal:Math.round(h.goal*x)}
+    e.h=Math.max(4,Math.min(9,e.h));e.sq=5+Math.round(r()*4);out[keyOf(addDays(t,-i))]=e;
+  }
+  out[k]={h:8,p:2,f:3,w:5,sq:7};
+  sampleOf={k,log:out};return out;
+}
+const data=()=>demo()?sample(today()):log;
+const entry=k=>data()[k]||{};
 const valOf=(e,h)=>e[h.id]??h.start;
 const doneOf=e=>HAB.filter(h=>valOf(e,h)>=h.goal).length;
 const levelOf=(h,v)=>v>=h.goal?'g':v>=h.warn?'y':'r';
@@ -490,13 +511,13 @@ const levelOfRatio=(r,warn=.6)=>r>=.9?'g':r>=warn?'y':'r';
 const dayRatio=e=>HAB.reduce((s,h)=>s+Math.min(1,valOf(e,h)/h.goal),0)/HAB.length;
 const pct=r=>Math.round(r*100)+' %';
 const monday=d=>addDays(d,-((d.getDay()+6)%7));
-const firstDay=t=>{const keys=Object.keys(log).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();const f=keys.length?new Date(keys[0]+'T00:00'):t;return f<t?f:t};
+const firstDay=t=>{const keys=Object.keys(data()).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();const f=keys.length?new Date(keys[0]+'T00:00'):t;return f<t?f:t};
 // The semáforo marks: green a check, yellow a half circle, red an exclamation mark
 const semIcon=(lv,label)=>{const c=SEM[lv],a=label?` role="img" aria-label="${label}"`:' aria-hidden="true"';
   if(lv==='g')return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   if(lv==='y')return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="10" fill="none" stroke="${c}" stroke-width="2"/><path d="M12 2a10 10 0 0 0 0 20z" fill="${c}"/></svg>`;
-  return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M12 6.5v7" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.6" fill="#123A8C" class="dot"/></svg>`};
-const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#123A8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M12 6.5v7" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.6" class="dot"/></svg>`};
+const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5b041"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#134e5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const icChart='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 2v12h12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
 const icCal='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3M5.6 10.3l1.6 1.6 3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // A day's square in the semáforo color of its share of the 4 goals; empty before the first record and after today
@@ -555,7 +576,8 @@ function render(){
       <div><div class="stat"><span>Racha</span><b>${dias(now)}</b></div><div class="stat"><span>Récord</span><b>${dias(best)}</b></div></div>
     </div>`;
   }
-  el.innerHTML=`<div class="top">
+  const note=demo()?`<div class="demo"><span><b>Ejemplo</b> con datos simulados</span><button data-act="start">Empezar mi registro</button></div>`:'';
+  el.innerHTML=`${note}<div class="top">
       <div>${head}</div>
       <div class="side"><div class="week" role="img" aria-label="Esta semana: ${full===1?'1 día completo':full+' días completos'}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t,start)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
       <button class="view" data-act="view" aria-label="${trend?'Ver hoy':'Ver tendencias'}">${trend?icCal+'Hoy':icChart+'Tendencias'}</button></div>
@@ -566,8 +588,10 @@ function render(){
 }
 el.addEventListener('click',ev=>{
   if(ev.target.closest('button[data-act="view"]')){view=view==='trend'?'today':'trend';save();render();el.querySelector('button[data-act="view"]').focus();return}
+  if(ev.target.closest('button[data-act="start"]')){started=true;view='today';save();render();const f=el.querySelector('button[data-id]');if(f)f.focus();return}
   const b=ev.target.closest('button[data-id]');if(!b)return;
-  const k=keyOf(today()),e={...entry(k)},id=b.dataset.id,d=+b.dataset.d;
+  // The first tap on a sample starts the visitor's own record from an empty day
+  const k=keyOf(today()),e={...(log[k]||{})},id=b.dataset.id,d=+b.dataset.d;started=true;
   if(id==='sq'){e.sq=Math.max(1,Math.min(10,(e.sq??Q_START)+d))}
   else{const h=HAB.find(x=>x.id===id);e[id]=Math.max(0,Math.min(h.max,valOf(e,h)+d))}
   log[k]=e;save();render();
