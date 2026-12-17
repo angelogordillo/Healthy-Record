@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Healthy Record for companies</title>
+<meta name="claude:search" content="An English landing page for Healthy Record, a workplace wellbeing program for companies built on employees' daily habits. Visitors read six habit pillars, try an interactive habit tracker with traffic-light colors and 7-day trends, see a 90-day program and a sample HR report, and book a free assessment. Deep teal with amber accents and an illustrated day-long hero scene, like a corporate wellness or employee wellbeing site.">
+<meta name="description" content="Healthy Record: a workplace wellbeing program built on employees' daily habits: sleep, nutrition, movement, hydration and an annual checkup.">
+<link rel="alternate" hreflang="es-MX" href="https://healthyrecord.org/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Fraunces:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#081d24);
+--ink:light-dark(#10262c,#e6f2f3);
+--mute:light-dark(#4b6166,#a9c2c6);
+--leadInk:light-dark(#1d4f5c,#c7e3e8);
+--deep:light-dark(#134e5e,#0b3440);
+--onDeep:#eef8f8;
+--sky:light-dark(#e3f1f4,#0f2d35);
+--card:light-dark(#ffffff,#0d2830);
+--line:light-dark(#cfe3e6,#1f4650);
+--coral:#f5b041;
+--coralInk:light-dark(#9a5b00,#ffcf7a);
+--mark:light-dark(#ffe7b0,#5a4210);
+}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:600}
+h1{font-size:clamp(34px,5vw,54px)}
+h2{font-size:clamp(28px,3.6vw,42px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font:400 clamp(19px,1.9vw,23px)/1.45 Fraunces,Georgia,serif;color:var(--leadInk);letter-spacing:-.005em}
+.lead strong{font-weight:500;font-style:italic;color:var(--coralInk)}
+p{color:var(--mute)}
+h1,h2{font-weight:700;letter-spacing:-.015em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit}
+.btn.main{background:var(--coral);color:#2b1c02}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+
+/* nav */
+header.nav{position:sticky;top:0;z-index:5;background:var(--deep);color:var(--onDeep);padding:10px max(5vw,16px)}
+header.nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:Outfit,sans-serif;font-weight:700;font-size:20px;text-decoration:none}
+.logo svg{width:34px;height:34px}
+nav.links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;align-items:center}
+nav.links a{text-decoration:none;opacity:.9;padding:8px 0}
+nav.links a:hover{opacity:1;text-decoration:underline}
+nav.links .btn{min-height:42px;padding:0 18px}
+@media(max-width:760px){nav.links a.hide{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:var(--onDeep);padding-top:clamp(24px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{color:#e2f1f3}.hero .lead strong,.program .lead strong{color:#ffd88f}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.hero small{display:block;margin-top:14px;color:#b3d6dc;font-size:14px}
+.dayart{width:100%;height:auto;display:block;border-radius:28px}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
+@media(max-width:860px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+.gains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.gains div{background:var(--sky);border-radius:18px;padding:18px}
+.gains b{display:block;font-family:Outfit,sans-serif;font-size:24px;margin-bottom:4px;color:var(--deep)}
+:root[data-theme=dark] .gains b{color:#8fd3dc}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .gains b{color:#8fd3dc}}
+.gains span{color:var(--mute);font-size:15px}
+
+/* pillars */
+.pillars{background:var(--sky)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:960px){.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.grid3{grid-template-columns:minmax(0,1fr)}}
+.pill{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.pill svg{width:56px;height:56px;margin-bottom:6px}
+.pill p{color:var(--leadInk);margin:0;font:italic 400 17px/1.45 Fraunces,Georgia,serif}
+.pill h3{color:var(--ink)}
+.pill li::marker{color:var(--coral)}
+.pill ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.pill li{margin-bottom:4px}
+
+/* program */
+.program{background:var(--deep);color:var(--onDeep)}
+.program .lead{color:#e2f1f3}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+@media(max-width:960px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}}
+.step{background:rgba(255,255,255,.07);border-radius:20px;padding:22px}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--coral);color:#2b1c02;display:grid;place-items:center;font-family:Outfit,sans-serif;font-weight:700;margin-bottom:12px}
+.step p{color:#e2f1f3;font-size:15.5px;margin:0}
+.when{font-size:14px;color:#ffd88f;font-weight:600;margin-bottom:6px;display:block}
+.phase{margin-top:36px}
+.phase h3{margin-bottom:14px}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-radius:16px;overflow:hidden}
+@media(max-width:700px){.bar{grid-template-columns:minmax(0,1fr)}}
+.bar div{padding:18px;background:rgba(255,255,255,.1)}
+.bar div:nth-child(2){background:rgba(255,255,255,.16)}
+.bar div:nth-child(3){background:rgba(245,176,65,.3)}
+.bar b{display:block;font-family:Outfit,sans-serif;font-size:18px;margin-bottom:4px}
+.bar span{font-size:15px;color:#e2f1f3}
+
+/* hr */
+.hr .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.hr .wrap{grid-template-columns:minmax(0,1fr)}}
+.report{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px}
+.report h3{font-size:18px;margin-bottom:4px}
+.report .sub{color:var(--mute);font-size:14px;margin-bottom:16px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:12px;align-items:center;margin-bottom:12px;font-size:15px}
+.track{height:14px;border-radius:999px;background:var(--sky);overflow:hidden}
+.track i{display:block;height:100%;border-radius:999px;background:var(--deep)}
+:root[data-theme=dark] .track i{background:#6cc3cf}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .track i{background:#6cc3cf}}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+.checks{list-style:none;padding:0;margin:16px 0 0}
+.checks li{padding-left:30px;position:relative;margin-bottom:10px}
+.checks li::before{content:"";position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--coral)}
+.checks li::after{content:"";position:absolute;left:6px;top:8px;width:5px;height:8px;border:solid #2b1c02;border-width:0 2px 2px 0;transform:rotate(45deg)}
+
+/* placeholders */
+.ph{border:2px dashed var(--coral);border-radius:20px;padding:20px;color:var(--ink)}
+.ph b{color:var(--coralInk);font-size:14px;display:block;margin-bottom:6px}
+.ph p{margin:0;color:var(--mute);font-size:15px}
+.phs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+@media(max-width:860px){.phs{grid-template-columns:minmax(0,1fr)}}
+
+/* my day: the web copy of the Healthy Record widget, with its traffic-light and trends, in the site's teal and amber */
+.miDia .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,4vw,64px);align-items:center}
+@media(max-width:860px){.miDia .wrap{grid-template-columns:minmax(0,1fr)}}
+.hrw{--g:var(--deep);--w:light-dark(#1e6b7b,#17505c);--a:var(--coral);--ai:#2b1c02;--t:rgba(255,255,255,.85);--m:rgba(255,255,255,.7);--sg:#7FE3A6;--sy:#FFE27A;--sr:#FF4D4D;--si:#0A1A3A;
+  background:var(--g);color:#fff;border-radius:24px;padding:24px;box-shadow:0 18px 40px -24px rgba(19,78,94,.55);font-family:Outfit,Inter,sans-serif;max-width:440px;width:100%;justify-self:center}
+.hrw button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+.hrw button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+.hrw .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.hrw .lbl{display:flex;align-items:center;gap:6px;color:var(--t);font-size:15px}
+.hrw .lbl svg{width:20px;height:20px}
+.hrw .big{font-size:44px;font-weight:700;line-height:1.1;white-space:nowrap}
+.hrw .side{display:grid;gap:8px;justify-items:stretch}
+.hrw .week{display:grid;grid-template-columns:repeat(7,22px);gap:6px;text-align:center;font-size:13px;color:var(--m)}
+.hrw .sq{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.16)}
+.hrw .sq.g{background:var(--sg)}.hrw .sq.y{background:var(--sy)}.hrw .sq.r{background:var(--sr)}
+.hrw .sq.today{box-shadow:0 0 0 2px #fff}
+.hrw .week b{color:#fff;font-weight:600}
+.hrw .view{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;border-radius:999px;box-shadow:inset 0 0 0 2px currentColor;font-size:14px;font-weight:600}
+.hrw .demo{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--w);font-size:14px;color:var(--t)}
+.hrw .demo b{color:var(--a);font-weight:600}
+.hrw .demo button{background:var(--a);color:var(--ai);font-weight:600;border-radius:999px;padding:6px 14px;font-size:14px;white-space:nowrap}
+.hrw .view svg{width:16px;height:16px}
+.hrw .rows{margin-top:18px;display:grid;gap:14px}
+.hrw .hab{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+.hrw .sem{width:24px;height:24px;display:block}
+.hrw .sem .cut{stroke:var(--g)}.hrw .sem .dot{fill:var(--g)}
+.hrw .name{font-weight:600;font-size:16px;line-height:1.25}
+.hrw .val{color:var(--t);font-size:15px;line-height:1.3}
+.hrw .done .name,.hrw .done .val{color:var(--m)}
+.hrw .sub{grid-column:2/4;color:var(--t);font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hrw .kinds{grid-column:2/4;color:var(--t);font-size:15px;margin-top:-2px}
+.hrw .stp{display:flex;gap:8px}
+.hrw .stp button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-size:22px;line-height:1}
+.hrw .stp .less{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}
+.hrw .stp .more{background:var(--a);color:var(--ai);font-weight:700}
+.hrw .stp button:disabled{opacity:.35;cursor:default}
+.hrw .trow{display:grid;grid-template-columns:24px minmax(0,1fr) 112px;gap:12px;align-items:center;min-height:48px}
+.hrw .bars{position:relative;height:36px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:100%;gap:4px;align-items:end}
+.hrw .bars i{display:block;border-radius:2px 2px 0 0;min-height:0}
+.hrw .goal{position:absolute;left:0;right:0;border-top:1.5px dashed rgba(255,255,255,.7);pointer-events:none}
+.hrw .meta{color:var(--t);font-size:14px;text-align:right}
+.hrw .hist{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 20px;align-items:start}
+.hrw .hist h3{grid-column:1/3;font-size:18px;margin:0}
+.hrw .month{display:grid;grid-template-columns:repeat(7,20px);gap:6px}
+.hrw .month .sq{width:20px;height:20px}
+.hrw .stat span{display:block;color:var(--t);font-size:15px}
+.hrw .stat b{font-size:22px}
+.hrw .stat+.stat{margin-top:10px}
+.hrw .wks{grid-column:1/3;position:relative;height:120px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:end;margin-top:4px}
+.hrw .wks .col{display:grid;grid-template-rows:1fr auto;height:100%;gap:6px;text-align:center}
+.hrw .wks .col div{display:flex;align-items:end;justify-content:center}
+.hrw .wks i{display:block;width:60%;border-radius:4px 4px 0 0}
+.hrw .wks span{font-size:13px;color:var(--t)}
+.hrw .wks .goal{bottom:auto}
+.hrw .foot{margin-top:18px;font-size:13px;font-weight:600;color:var(--m)}
+.miDia .note{max-width:52ch}
+
+@media(max-width:420px){.hrw{padding:20px}.hrw .demo{border-radius:16px;flex-wrap:wrap}.hrw .big{font-size:36px}.hrw .week{grid-template-columns:repeat(7,16px);gap:5px}.hrw .week .sq{width:16px;height:16px;border-radius:4px}.hrw .trow{grid-template-columns:24px minmax(0,1fr) 92px}}
+
+/* contact */
+.contact{background:var(--sky)}
+.contact .wrap>div{max-width:760px}
+.ctas2{display:flex;gap:12px;flex-wrap:wrap;margin:8px 0 0}
+
+footer{background:var(--deep);color:var(--onDeep);padding:28px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 20px}
+footer a{text-decoration:none;opacity:.85;padding:6px 0}
+footer a:hover{opacity:1;text-decoration:underline}
+footer small{display:block;width:100%;opacity:.75;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Healthy Record, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5b041"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#134e5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Healthy Record
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a class="hide" href="#pillars">Pillars</a>
+      <a class="hide" href="#your-day">Your day</a>
+      <a class="hide" href="#program">Program</a>
+      <a class="hide" href="#hr">For HR</a>
+      <a href="/" lang="es" hreflang="es">Español</a>
+      <a class="btn main" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ELItIOVRklGvcZq59IvCCabyHkrFFV9Otcx4zGml9vlX3ybFqm4Kx2cMoVlI8NfwkVkAjFbO5" target="_blank" rel="noopener">Book an assessment</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Better daily habits, more energized teams.</h1>
+      <p class="lead">Healthy Record is a workplace wellbeing program that helps your employees build the routines behind their quality of life, productivity and wellbeing: sleeping better, eating sensibly, moving more, staying hydrated and getting a checkup every year.</p>
+      <div class="ctas">
+        <a class="btn main" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ELItIOVRklGvcZq59IvCCabyHkrFFV9Otcx4zGml9vlX3ybFqm4Kx2cMoVlI8NfwkVkAjFbO5" target="_blank" rel="noopener">Book a free assessment</a>
+        <a class="btn ghost" href="#program">See how it works</a>
+      </div>
+      <small>A 30-minute organizational assessment by video call, at no cost. Pick a time directly on our calendar.</small>
+    </div>
+    <svg class="dayart" viewBox="0 0 640 470" role="img" aria-labelledby="artT">
+      <title id="artT">A day of habits: sleeping well, drinking water, walking, eating sensibly, taking active breaks and an annual checkup</title>
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#1b3f6b"/><stop offset=".28" stop-color="#ffb08a"/><stop offset=".55" stop-color="#bfe6ef"/><stop offset=".8" stop-color="#ff9a6e"/><stop offset="1" stop-color="#22426d"/>
+        </linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f8f86"/><stop offset="1" stop-color="#1c6b66"/></linearGradient>
+        <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb3a6"/><stop offset="1" stop-color="#3f978d"/></linearGradient>
+        <clipPath id="frame"><rect width="640" height="470" rx="28"/></clipPath>
+      </defs>
+      <g clip-path="url(#frame)">
+        <rect width="640" height="470" fill="url(#sky)"/>
+        <!-- stars left and right -->
+        <g fill="#fff" opacity=".85"><circle cx="40" cy="60" r="2"/><circle cx="90" cy="34" r="1.6"/><circle cx="130" cy="80" r="1.4"/><circle cx="590" cy="50" r="2"/><circle cx="560" cy="96" r="1.5"/><circle cx="610" cy="120" r="1.3"/></g>
+        <!-- sun path -->
+        <path d="M60 330 Q320 -40 580 330" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="4 10" opacity=".8"/>
+        <!-- sun -->
+        <circle cx="320" cy="146" r="44" fill="#fff3c9"/><circle cx="320" cy="146" r="34" fill="#ffd36b"/><path d="M296 160a30 30 0 0 0 48 0" fill="#f7b843" opacity=".6"/>
+        <!-- far hills -->
+        <path d="M0 330 C120 280 210 300 320 316 S520 270 640 300 V470 H0Z" fill="url(#hill2)" opacity=".9"/>
+        <path d="M0 370 C140 330 260 350 360 362 S540 330 640 350 V470 H0Z" fill="url(#hill)"/>
+        <path d="M0 420 C160 396 300 410 420 418 S580 404 640 410 V470 H0Z" fill="#0d4d4f"/>
+        <!-- walking path -->
+        <path d="M170 470 C200 430 250 410 330 398 S470 380 520 370" fill="none" stroke="#e9f4f2" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+
+        <!-- station: sleep (moon, left top) -->
+        <g transform="translate(88 214)">
+          <circle r="40" fill="#13305a"/><path d="M8 -22a22 22 0 1 0 14 34 18 18 0 1 1 -14 -34z" fill="#f4f1d8"/>
+          <path d="M-22 -6h8l-8 9h8" fill="none" stroke="#bcd3ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- station: water glass -->
+        <g transform="translate(176 130)">
+          <circle r="40" fill="#fff" opacity=".92"/>
+          <path d="M-14 -22h28l-4 44h-20z" fill="#e8f6fb" stroke="#0d4d4f" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M-12 -4h24l-2.5 24h-19z" fill="#5cc2dd"/>
+          <ellipse cx="0" cy="-4" rx="12" ry="2.5" fill="#9fe0f0"/>
+          <path d="M-7 -16v10" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+        <!-- station: steps / watch -->
+        <g transform="translate(320 54)">
+          <circle r="34" fill="#fff" opacity=".92"/>
+          <rect x="-9" y="-28" width="18" height="56" rx="7" fill="#0d4d4f"/>
+          <rect x="-14" y="-15" width="28" height="30" rx="8" fill="#123" stroke="#0d4d4f" stroke-width="2"/>
+          <path d="M-6 4l3-6 3 3 3-7" fill="none" stroke="#ff7a52" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="7" cy="-7" r="2" fill="#8fe3d6"/>
+        </g>
+        <!-- station: plate -->
+        <g transform="translate(464 130)">
+          <circle r="40" fill="#fff" opacity=".92"/>
+          <circle r="24" fill="#f6f6f2" stroke="#0d4d4f" stroke-width="2.5"/>
+          <path d="M0 0 L0 -18 A18 18 0 0 1 17 6 Z" fill="#6bbf73"/>
+          <path d="M0 0 L17 6 A18 18 0 0 1 -12 13 Z" fill="#f2a65a"/>
+          <path d="M0 0 L-12 13 A18 18 0 0 1 0 -18 Z" fill="#e8d6a8"/>
+          <path d="M-32 -16v32M-35 -16v8M-29 -16v8" stroke="#0d4d4f" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M32 -16c5 6 5 14 0 16v16" fill="none" stroke="#0d4d4f" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+        <!-- station: checkup -->
+        <g transform="translate(552 214)">
+          <circle r="40" fill="#13305a"/>
+          <rect x="-17" y="-22" width="34" height="44" rx="5" fill="#f4f1d8"/>
+          <rect x="-8" y="-27" width="16" height="9" rx="3" fill="#ff7a52"/>
+          <path d="M-11 4h6l3-8 5 14 3-6h6" fill="none" stroke="#0d4d4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </g>
+        <!-- walker on path -->
+        <g transform="translate(372 330)">
+          <ellipse cx="4" cy="64" rx="22" ry="5" fill="#0a3a3b" opacity=".45"/>
+          <circle cx="0" cy="-2" r="10" fill="#7a4a32"/>
+          <path d="M-6 10 h12 l3 26 h-18z" fill="#ff7a52"/>
+          <path d="M-4 36 l-10 26 M5 36 l10 25" stroke="#0d2f30" stroke-width="6" stroke-linecap="round"/>
+          <path d="M-6 16 l-12 14 M7 16 l12 12" stroke="#7a4a32" stroke-width="5" stroke-linecap="round"/>
+          <rect x="15" y="25" width="7" height="6" rx="2" fill="#0d2f30"/>
+        </g>
+        <!-- labels -->
+        <g font-family="Inter,sans-serif" font-size="15" font-weight="600" text-anchor="middle">
+          <text x="88" y="276" fill="#fff">Sleep well</text>
+          <text x="176" y="192" fill="#0d2f30">Water</text>
+          <text x="320" y="108" fill="#0d2f30">Steps</text>
+          <text x="464" y="192" fill="#0d2f30">Eat sensibly</text>
+          <text x="552" y="276" fill="#fff">Annual checkup</text>
+          <text x="440" y="356" fill="#fff">Walk more</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>
+
+<section class="band why" id="why">
+  <div class="wrap">
+    <div>
+      <h2>Wellbeing is built every day, not only when something goes wrong.</h2>
+      <p class="lead">Many companies in Mexico and Latin America only act once burnout, turnover or sick leave have already set in. Healthy Record starts earlier, with everyday life: <strong>the small habits</strong> each person can keep up, and that together change a team's energy.</p>
+      <p><strong>No fad diets, no miracle promises.</strong> Clear information, achievable goals and steady support so the change lasts.</p>
+    </div>
+    <div class="gains" aria-label="What the program aims for">
+      <div><b>More energy</b><span>People who sleep and eat better start the workday more focused.</span></div>
+      <div><b>More movement</b><span>Fewer hours spent sitting in a row, more steps throughout the day.</span></div>
+      <div><b>Prevention</b><span>A yearly checkup that helps catch metabolic risk factors early.</span></div>
+      <div><b>Culture</b><span>Team challenges that make wellbeing something everyone shares.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pillars" id="pillars">
+  <div class="wrap">
+    <h2>Six pillars of healthy habits</h2>
+    <p class="lead">Each pillar combines <strong>practical information</strong>, personal goals and team-level tracking.</p>
+    <div class="grid3" id="pills"></div>
+    <p class="note">These guidelines are general. Each person should adapt them to their own situation and see a health professional about any medical condition.</p>
+  </div>
+</section>
+
+<section class="band miDia" id="your-day">
+  <div class="wrap">
+    <div>
+      <h2>Your day at a glance</h2>
+      <p class="lead">This is how each employee tracks their habits: <strong>a few taps a day</strong> to log how long they slept, how many active breaks they took, how much healthy food they ate and how much water they drank.</p>
+      <p>Try it right here. We show four sample weeks: each habit turns green, yellow or red against its goal, and Trends shows how the last 7 days went. As soon as you log your first habit, your own record begins.</p>
+      <p class="note">Your entries are saved only in this browser. They are never sent to Healthy Record or anyone else.</p>
+    </div>
+    <div class="hrw" id="hrw" aria-label="Today's habit log"></div>
+  </div>
+</section>
+
+<section class="band program" id="program">
+  <div class="wrap">
+    <h2>How the program works at your company</h2>
+    <p class="lead">A simple process to <strong>start, measure and adjust</strong>, with a light workload for HR.</p>
+    <div class="steps" id="steps"></div>
+    <div class="phase">
+      <h3>The first 90 days</h3>
+      <div class="bar">
+        <div><b>Days 1 to 30</b><span>Launch, daily active breaks, a hydration goal and internal wellbeing communications.</span></div>
+        <div><b>Days 31 to 60</b><span>Team step and sleep challenges, recognition for consistency and weekly aggregated reports.</span></div>
+        <div><b>Days 61 to 90</b><span>Progress review, trend comparison and a refined plan for the next cycle.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band hr" id="hr">
+  <div class="wrap">
+    <div>
+      <h2>For HR: clear results, protected data</h2>
+      <p class="lead">You receive a confidential report with aggregated metrics by team. <strong>Personal data is never exposed</strong>, and neither are individual medical results.</p>
+      <ul class="checks">
+        <li>Participation and consistency by team.</li>
+        <li>Trends in self-reported habits: sleep, steps and hydration.</li>
+        <li>Share of employees whose annual checkup is up to date.</li>
+        <li>Concrete recommendations for the next period.</li>
+      </ul>
+    </div>
+    <div class="report" aria-label="Sample aggregated report">
+      <h3>Monthly team report</h3>
+      <div class="sub">Sample view with illustrative data</div>
+      <div id="bars"></div>
+      <p class="note">Aggregated metrics only. Individual data stays with each employee.</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Bring wellbeing to your company</h2>
+      <p class="lead">Book a free 30-minute organizational assessment to see what is draining your team's energy and whether the program is a good fit.</p>
+      <div class="ctas2">
+        <a class="btn main" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0ELItIOVRklGvcZq59IvCCabyHkrFFV9Otcx4zGml9vlX3ybFqm4Kx2cMoVlI8NfwkVkAjFbO5" target="_blank" rel="noopener">Pick a time on the calendar</a>
+        <a class="btn ghost" href="https://wa.me/525579709893" target="_blank" rel="noopener">Message us on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5b041"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#134e5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Healthy Record
+    </a>
+    <nav aria-label="Contact">
+      <a href="mailto:angelo@healthyrecord.org">angelo@healthyrecord.org</a>
+      <a href="https://wa.me/525579709893" target="_blank" rel="noopener">WhatsApp +52 55 7970 9893</a>
+      <a href="https://x.com/AngeloGordilloX" target="_blank" rel="noopener">X @AngeloGordilloX</a>
+    </nav>
+    <small>Healthy habits, more productive organizations. Healthy Record offers general guidance and does not replace an individual medical evaluation.</small>
+  </div>
+</footer>
+
+<!-- ACCESS (hidden) -->
+<div style="display:none" id="acceso">
+  <a href="/panel">Employee login</a>
+  <a href="/accesogeneral">Company login</a>
+  <a href="/ia-salud">AI health module</a>
+  <a href="/caso">Business case</a>
+</div>
+
+<script>
+{
+const ic={
+sleep:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#173a5c"/><path d="M33 13a16 16 0 1 0 10 25 13 13 0 1 1-10-25z" fill="#f4f1d8"/></svg>',
+food:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#fff0d4"/><circle cx="28" cy="28" r="15" fill="#fff" stroke="#134e5e" stroke-width="2"/><path d="M28 28V16a12 12 0 0 1 11 16z" fill="#6bbf73"/><path d="M28 28l11 4a12 12 0 0 1-19 5z" fill="#ffd35c"/></svg>',
+portion:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#e3f1f4"/><circle cx="28" cy="30" r="15" fill="#fff" stroke="#134e5e" stroke-width="2"/><path d="M28 30V15a15 15 0 0 1 13 22z" fill="#f5b041"/><path d="M14 12h28" stroke="#134e5e" stroke-width="2.5" stroke-linecap="round"/></svg>',
+move:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#f5b041"/><ellipse cx="22" cy="20" rx="5" ry="8" fill="#2b1c02"/><ellipse cx="34" cy="34" rx="5" ry="8" fill="#2b1c02"/><circle cx="22" cy="31" r="3" fill="#2b1c02"/><circle cx="34" cy="45" r="3" fill="#2b1c02"/></svg>',
+water:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#cbeef7"/><path d="M28 10c8 11 13 18 13 24a13 13 0 0 1-26 0c0-6 5-13 13-24z" fill="#3aa9cc"/><path d="M22 34a6 6 0 0 0 6 6" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>',
+check:'<svg viewBox="0 0 56 56"><circle cx="28" cy="28" r="28" fill="#134e5e"/><rect x="17" y="13" width="22" height="30" rx="4" fill="#f4f1d8"/><rect x="23" y="10" width="10" height="6" rx="2" fill="#f5b041"/><path d="M20 30h4l2-5 4 9 2-4h4" fill="none" stroke="#134e5e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+};
+const pills=[
+['sleep','Sleep habits and quality','Good sleep is the foundation of energy, mood and focus.',['Regular times to go to bed and wake up','A screen-free wind-down routine before bed','A dark, cool and quiet bedroom','Most adults need 7 to 9 hours']],
+['food','Eating habits','Eating better without overthinking it: more real food, fewer ultra-processed products.',['More vegetables, fruit, legumes and protein','Less sugar, soda and refined flour','Regular mealtimes','Healthy snacks at the office']],
+['portion','Portions and calorie intake','Eating in moderation to keep a healthy, stable weight.',['Mindful portions and smaller plates','Watching liquid calories and snacking between meals','Eating slowly, away from screens','Gradual changes, with professional guidance when needed']],
+['move','Less sitting, more steps','Walking as much as possible during the day is the habit with the best payoff for the effort.',['Active breaks so no one sits for hours on end','Walking meetings, and the stairs whenever possible','Ideally, a fitness band or watch that counts steps','Personal step goals that grow little by little']],
+['water','Hydration','Drinking water throughout the workday supports energy and focus.',['As a reference, about 2 liters (roughly 68 oz) a day','The amount depends on age, weight, height, climate and activity','A water bottle within reach, plus reminders','Water instead of sugary drinks']],
+['check','Annual checkup','A yearly checkup helps rule out metabolic causes that may be affecting energy or weight.',['A visit to your doctor at least once a year','Basic lab work as your doctor recommends','Follow-up on the results with your doctor','Healthy Record does not replace medical care']]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('pills').innerHTML=pills.map(([k,t,d,l])=>`<article class="pill">${ic[k]}<h3>${esc(t)}</h3><p>${esc(d)}</p><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+
+const steps=[
+['Week 1','Organizational assessment','A 30-minute conversation and a short survey to understand schedules, the type of work and the team\'s main challenges.'],
+['Week 2','Plan and launch','We set goals for each team, an activity calendar and a kickoff session for all employees.'],
+['Every week','Ongoing support','Short content, team challenges, reminders and follow-up to help the habits stick.'],
+['Every month','Measurement and reporting','Aggregated metrics for HR, and plan adjustments based on progress.']
+];
+document.getElementById('steps').innerHTML=steps.map(([w,t,d],i)=>`<div class="step"><div class="n">${i+1}</div><span class="when">${esc(w)}</span><h3>${esc(t)}</h3><p>${esc(d)}</p></div>`).join('');
+
+const bars=[['Participation',78],['Step goal',61],['7+ hours of sleep',54],['Water goal',69],['Checkup up to date',42]];
+document.getElementById('bars').innerHTML=bars.map(([l,v])=>`<div class="row"><span>${esc(l)}</span><div class="track" role="img" aria-label="${esc(l)}: ${v} percent"><i style="width:${v}%"></i></div></div>`).join('');
+
+}
+</script>
+
+<script>
+// Your day: the same habits as the Healthy Record widget for iPhone, kept in this browser only.
+// Traffic light per habit (green at goal, yellow from "warn", red below) and a trends view of the last 7 days.
+// A visitor with no records of their own sees 4 weeks of simulated sample data, never saved, until they start.
+{
+const KEY='hr-dia-v1';
+const HAB=[
+ {id:'h',name:'Sleep',goal:8,warn:6,start:5,max:12,unit:' h',val:v=>v+' of 8 hours',more:'Add an hour',less:'Remove an hour'},
+ {id:'p',name:'Active breaks',goal:5,warn:3,start:0,max:99,unit:'',val:v=>v+' of 5',kinds:'A walk, the stairs or weights',more:'Add a break',less:'Remove a break'},
+ {id:'f',name:'Healthy food',goal:5,warn:3,start:0,max:99,unit:'',val:v=>v+' of 5 servings',kinds:'Fruit, vegetables or healthy snacks',more:'Add a serving',less:'Remove a serving'},
+ {id:'w',name:'Water',goal:8,warn:4,start:0,max:99,unit:'',val:v=>v+' of 8 glasses',more:'Add a glass',less:'Remove a glass'}
+];
+const Q_START=7,TREND_DAYS=7;
+const SEM={g:'#7FE3A6',y:'#FFE27A',r:'#FF4D4D'},WORD={g:'green',y:'yellow',r:'red'};
+let log={},view='today',started=false;
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');log=s.log||{};view=s.view==='trend'?'trend':'today';started=!!s.started}catch(e){log={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({log,view,started}))}catch(e){}};
+const keyOf=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const demo=()=>!started&&!Object.keys(log).length;
+// Sample data: the 27 days before today and part of today, improving over the weeks. Same numbers on every visit
+const rand=seed=>()=>{seed=(seed+0x6D2B79F5)|0;let x=Math.imul(seed^seed>>>15,1|seed);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
+let sampleOf={};
+const BIAS={h:0,p:-.08,f:.12,w:0};   // a little variety between habits
+function sample(t){
+  const k=keyOf(t);if(sampleOf.k===k)return sampleOf.log;
+  const out={};
+  for(let i=27;i>=1;i--){
+    const r=rand(i*7919),grow=(27-i)/26,full=i<=2||(i>=9&&i<=11),e={};
+    for(const h of HAB){const x=full?1:Math.max(.2,Math.min(1.15,.45+.35*grow+BIAS[h.id]+(r()-.5)*.6));e[h.id]=full?h.goal:Math.round(h.goal*x)}
+    e.h=Math.max(4,Math.min(9,e.h));e.sq=5+Math.round(r()*4);out[keyOf(addDays(t,-i))]=e;
+  }
+  out[k]={h:8,p:2,f:3,w:5,sq:7};
+  sampleOf={k,log:out};return out;
+}
+const data=()=>demo()?sample(today()):log;
+const entry=k=>data()[k]||{};
+const valOf=(e,h)=>e[h.id]??h.start;
+const doneOf=e=>HAB.filter(h=>valOf(e,h)>=h.goal).length;
+const levelOf=(h,v)=>v>=h.goal?'g':v>=h.warn?'y':'r';
+const levelOfRatio=(r,warn=.6)=>r>=.9?'g':r>=warn?'y':'r';
+const dayRatio=e=>HAB.reduce((s,h)=>s+Math.min(1,valOf(e,h)/h.goal),0)/HAB.length;
+const pct=r=>Math.round(r*100)+'%';
+const monday=d=>addDays(d,-((d.getDay()+6)%7));
+const firstDay=t=>{const keys=Object.keys(data()).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort();const f=keys.length?new Date(keys[0]+'T00:00'):t;return f<t?f:t};
+// The traffic-light marks: green a check, yellow a half circle, red an exclamation mark
+const semIcon=(lv,label)=>{const c=SEM[lv],a=label?` role="img" aria-label="${label}"`:' aria-hidden="true"';
+  if(lv==='g')return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M7 12.5l3.2 3.2L17 9" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(lv==='y')return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="10" fill="none" stroke="${c}" stroke-width="2"/><path d="M12 2a10 10 0 0 0 0 20z" fill="${c}"/></svg>`;
+  return `<svg class="sem" viewBox="0 0 24 24"${a}><circle cx="12" cy="12" r="11" fill="${c}"/><path class="cut" d="M12 6.5v7" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.6" class="dot"/></svg>`};
+const logo='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#f5b041"/><path d="M8 22h6l3-7 5 13 3-6h7" fill="none" stroke="#134e5e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const icChart='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 13l4-5 3 3 5-7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 2v12h12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+const icCal='<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3M5.6 10.3l1.6 1.6 3.2-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// A day's square in the traffic-light color of its share of the 4 goals; empty before the first record and after today
+const sq=(d,t,start)=>{const lv=d>t||d<start?'':levelOfRatio(dayRatio(entry(keyOf(d))));return `<div class="sq${lv?' '+lv:''}${+d===+t?' today':''}"></div>`};
+const complete=k=>doneOf(entry(k))===HAB.length;
+function streaks(t){
+  let n=0,d=complete(keyOf(t))?t:addDays(t,-1);
+  while(complete(keyOf(d))&&n<3660){n++;d=addDays(d,-1)}
+  let best=0,run=0;
+  for(let d=firstDay(t);d<=t;d=addDays(d,1)){run=complete(keyOf(d))?run+1:0;best=Math.max(best,run)}
+  return [n,best];
+}
+// Trends: what each habit adds up to over the last 7 days, counted from the first day with a record
+function trendOf(h,t,start){
+  const days=Array.from({length:TREND_DAYS},(_,i)=>addDays(t,i-TREND_DAYS+1)),on=days.filter(d=>d>=start);
+  const total=on.reduce((s,d)=>s+valOf(entry(keyOf(d)),h),0),goal=h.goal*on.length,ratio=total/goal;
+  return {days,total,goal,ratio,lv:levelOfRatio(ratio,h.warn/h.goal)};
+}
+const overallOf=(t,start)=>HAB.reduce((s,h)=>s+Math.min(1,trendOf(h,t,start).ratio),0)/HAB.length;
+const dias=n=>n+(n===1?' day':' days');
+const el=document.getElementById('hrw');
+function render(){
+  const t=today(),k=keyOf(t),e=entry(k),n=doneOf(e),wk=monday(t),q=e.sq??Q_START,start=firstDay(t),trend=view==='trend';
+  const letters=['M','T','W','T','F','S','S'];
+  const full=Array.from({length:7},(_,i)=>addDays(wk,i)).filter(d=>d<=t&&complete(keyOf(d))).length;
+  const head=trend?`<div class="lbl">${logo}Last 7 days</div><div class="big" aria-live="polite">${pct(overallOf(t,start))}</div>`
+    :`<div class="lbl">${logo}${n===HAB.length?'Day complete':'Habits today'}</div><div class="big" aria-live="polite">${n} of ${HAB.length}</div>`;
+  const rows=trend?HAB.map(h=>{
+    const tr=trendOf(h,t,start),vals=tr.days.map(d=>d>=start&&d<=t?valOf(entry(keyOf(d)),h):0),top=Math.max(h.goal,...vals);
+    const chart=vals.every(v=>v===0)?`<div class="meta">Goal ${h.goal}${h.unit}/day</div>`
+      :`<div class="bars" role="img" aria-label="${h.name}, last 7 days: ${vals.join(', ')}">${vals.map(v=>`<i style="height:${v/top*100}%;background:${SEM[levelOf(h,v)]}"></i>`).join('')}<span class="goal" style="bottom:${h.goal/top*100}%"></span></div>`;
+    return `<div class="trow">${semIcon(tr.lv,h.name+', last 7 days: '+WORD[tr.lv])}
+      <div><div class="name">${h.name}</div><div class="val">${pct(tr.ratio)} · ${tr.total} of ${tr.goal}${h.unit}</div></div>${chart}</div>`}).join('')
+   :HAB.map(h=>{
+    const v=valOf(e,h),lv=levelOf(h,v);
+    return `<div class="hab${lv==='g'?' done':''}">
+      ${semIcon(lv,h.name+': '+WORD[lv])}
+      <div><div class="name">${h.name}</div><div class="val">${h.val(v)}</div></div>
+      <div class="stp"><button class="less" data-id="${h.id}" data-d="-1" aria-label="${h.less}" ${v<=0?'disabled':''}>−</button><button class="more" data-id="${h.id}" data-d="1" aria-label="${h.more}" ${v>=h.max?'disabled':''}>+</button></div>
+      ${h.id==='h'?`<div class="sub"><span>Quality ${q} of 10</span><span class="stp"><button class="less" data-id="sq" data-d="-1" aria-label="Lower quality" ${q<=1?'disabled':''}>−</button><button class="more" data-id="sq" data-d="1" aria-label="Raise quality" ${q>=10?'disabled':''}>+</button></span></div>`:''}
+      ${h.kinds?`<div class="kinds">${h.kinds}</div>`:''}
+    </div>`}).join('');
+  const first=addDays(wk,-21);
+  let below;
+  if(trend){
+    const weeks=[21,14,7,0].map(x=>addDays(wk,-x));
+    const cols=weeks.map(w=>{const on=Array.from({length:7},(_,i)=>addDays(w,i)).filter(d=>d>=start&&d<=t);
+      const r=on.length?on.reduce((s,d)=>s+dayRatio(entry(keyOf(d))),0)/on.length:0,y=Math.round(r*100);
+      const label=w.toLocaleDateString('en-US',{month:'short',day:'numeric'});
+      return `<div class="col"><div><i style="height:${y}%;background:${on.length?SEM[levelOfRatio(r)]:'rgba(255,255,255,.16)'}" title="${y} %"></i></div><span>${label}</span></div>`}).join('');
+    below=`<div class="hist"><h3>Weekly completion</h3><div class="wks" role="img" aria-label="Completion over the last 4 weeks">${cols}<span class="goal" style="top:calc((100% - 26px) * .1)"></span></div></div>`;
+  }else{
+    const [now,best]=streaks(t);
+    below=`<div class="hist"><h3>Last 4 weeks</h3>
+      <div class="month" role="img" aria-label="Last 4 weeks">${Array.from({length:28},(_,i)=>sq(addDays(first,i),t,start)).join('')}</div>
+      <div><div class="stat"><span>Streak</span><b>${dias(now)}</b></div><div class="stat"><span>Best</span><b>${dias(best)}</b></div></div>
+    </div>`;
+  }
+  const note=demo()?`<div class="demo"><span><b>Sample</b> with simulated data</span><button data-act="start">Start my log</button></div>`:'';
+  el.innerHTML=`${note}<div class="top">
+      <div>${head}</div>
+      <div class="side"><div class="week" role="img" aria-label="This week: ${full===1?'1 complete day':full+' complete days'}">${Array.from({length:7},(_,i)=>sq(addDays(wk,i),t,start)).join('')}${letters.map((l,i)=>+addDays(wk,i)===+t?`<b>${l}</b>`:`<span>${l}</span>`).join('')}</div>
+      <button class="view" data-act="view" aria-label="${trend?'Show today':'Show trends'}">${trend?icCal+'Today':icChart+'Trends'}</button></div>
+    </div>
+    <div class="rows">${rows}</div>
+    ${below}
+    <div class="foot">Healthy Record</div>`;
+}
+el.addEventListener('click',ev=>{
+  if(ev.target.closest('button[data-act="view"]')){view=view==='trend'?'today':'trend';save();render();el.querySelector('button[data-act="view"]').focus();return}
+  if(ev.target.closest('button[data-act="start"]')){started=true;view='today';save();render();const f=el.querySelector('button[data-id]');if(f)f.focus();return}
+  const b=ev.target.closest('button[data-id]');if(!b)return;
+  // The first tap on a sample starts the visitor's own record from an empty day
+  const k=keyOf(today()),e={...(log[k]||{})},id=b.dataset.id,d=+b.dataset.d;started=true;
+  if(id==='sq'){e.sq=Math.max(1,Math.min(10,(e.sq??Q_START)+d))}
+  else{const h=HAB.find(x=>x.id===id);e[id]=Math.max(0,Math.min(h.max,valOf(e,h)+d))}
+  log[k]=e;save();render();
+  const again=el.querySelector(`button[data-id="${id}"][data-d="${d}"]`);if(again&&!again.disabled)again.focus();
+});
+render();
+// A new day at midnight, also with the page left open
+setInterval(()=>{if(el.dataset.day!==keyOf(today())){el.dataset.day=keyOf(today());render()}},60000);
+el.dataset.day=keyOf(today());
+}
+</script>
+</body>
+</html>

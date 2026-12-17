@@ -771,6 +771,12 @@ def index(request: Request):
     index_path = Path(__file__).parent / "index.html"
     return FileResponse(index_path)
 
+@app.get("/en")
+@app.get("/en/")
+def index_en():
+    en_path = Path(__file__).parent / "en.html"
+    return FileResponse(en_path)
+
 @app.get("/portento")
 def portento():
     portento_path = Path(__file__).parent / "portento-cdmx" / "index.html"
